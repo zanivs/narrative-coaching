@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Narrative — Leadership Coaching for Startups</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,200;0,300;0,400;0,500;1,200;1,300&family=Montserrat:wght@700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #FFFFFF;
+      --ink: #111111;
+      --mid: #909090;
+      --light: #C0C0C0;
+      --rule: #EBEBEB;
+      --card-bg: #F7F7F7;
+      --dark-bg: #111111;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Jost', sans-serif;
+      font-weight: 300;
+      font-size: 16px;
+      line-height: 1.75;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 32px 72px;
+      background: rgba(255,255,255,0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.4s, padding 0.4s;
+    }
+    nav.scrolled {
+      border-color: var(--rule);
+      padding: 20px 72px;
+    }
+    .nav-logo {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .nav-links {
+      display: flex;
+      gap: 48px;
+      list-style: none;
+    }
+    .nav-links a {
+      font-family: 'Jost', sans-serif;
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--mid);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--ink); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 160px 40px 120px;
+    }
+    .hero-eyebrow {
+      font-size: 14px;
+      font-weight: 300;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--light);
+      margin-bottom: 52px;
+      opacity: 0;
+      animation: fadeUp 0.8s ease forwards 0.1s;
+    }
+    .hero-headline {
+      font-family: 'Jost', sans-serif;
+      font-size: clamp(44px, 7vw, 86px);
+      font-weight: 200;
+      line-height: 1.08;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--light);
+      margin-bottom: 0;
+      max-width: 900px;
+      opacity: 0;
+      animation: fadeUp 0.9s ease forwards 0.25s;
+    }
+    .hero-tagline {
+      font-family: 'Jost', sans-serif;
+      font-size: clamp(44px, 7vw, 86px);
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink);
+      line-height: 1.08;
+      opacity: 0;
+      animation: fadeUp 0.9s ease forwards 0.38s;
+    }
+    .hero-tagline-strong {
+      display: block;
+      font-family: 'Jost', sans-serif;
+      font-size: clamp(44px, 7vw, 86px);
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink);
+      line-height: 1.08;
+      margin-bottom: 72px;
+      opacity: 0;
+      animation: fadeUp 0.9s ease forwards 0.5s;
+    }
+    .btn-primary {
+      display: inline-block;
+      padding: 15px 48px;
+      border: 1px solid var(--ink);
+      color: #fff;
+      background: var(--ink);
+      font-family: 'Jost', sans-serif;
+      font-size: 10px;
+      font-weight: 400;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: background 0.3s, color 0.3s;
+      opacity: 0;
+      animation: fadeUp 0.9s ease forwards 0.65s;
+    }
+    .btn-primary:hover {
+      background: #fff;
+      color: var(--ink);
+    }
+
+    /* ── DIVIDER ── */
+    .section-rule {
+      height: 1px;
+      background: var(--rule);
+      margin: 0 72px;
+    }
+
+    /* ── INTRO STRIP ── */
+    .intro-strip {
+      padding: 88px 72px;
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 72px;
+      align-items: start;
+    }
+    .intro-label {
+      font-size: 10px;
+      font-weight: 400;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--light);
+      padding-top: 6px;
+    }
+    .intro-text {
+      font-family: 'Jost', sans-serif;
+      font-size: clamp(20px, 2.2vw, 27px);
+      font-weight: 300;
+      line-height: 1.6;
+      color: var(--ink);
+    }
+
+    /* ── SERVICES ── */
+    #services { padding: 88px 72px; }
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 56px;
+    }
+    .section-title {
+      font-family: 'Jost', sans-serif;
+      font-size: clamp(22px, 2.5vw, 32px);
+      font-weight: 200;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+    .section-num {
+      font-size: 10px;
+      letter-spacing: 0.25em;
+      color: var(--light);
+      text-transform: uppercase;
+    }
+    .services-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background: var(--rule);
+    }
+    .service-card {
+      background: var(--bg);
+      padding: 56px 52px;
+      position: relative;
+      overflow: hidden;
+      transition: background 0.3s;
+    }
+    .service-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 0; height: 1px;
+      background: var(--ink);
+      transition: width 0.5s ease;
+    }
+    .service-card:hover { background: var(--card-bg); }
+    .service-card:hover::after { width: 100%; }
+    .service-num {
+      font-size: 10px;
+      letter-spacing: 0.3em;
+      color: var(--light);
+      text-transform: uppercase;
+      margin-bottom: 28px;
+    }
+    .service-name {
+      font-family: 'Jost', sans-serif;
+      font-size: clamp(20px, 2vw, 26px);
+      font-weight: 200;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink);
+      margin-bottom: 20px;
+      line-height: 1.3;
+    }
+    .service-desc {
+      font-size: 14px;
+      color: var(--mid);
+      line-height: 1.85;
+      font-weight: 300;
+    }
+    .service-detail {
+      margin-top: 32px;
+      padding-top: 24px;
+      border-top: 1px solid var(--rule);
+      font-size: 12px;
+      color: var(--mid);
+      letter-spacing: 0.02em;
+    }
+    .service-detail strong { color: var(--ink); font-weight: 400; }
+
+    /* ── FOR WHO ── */
+    #for-who {
+      padding: 88px 72px;
+      background: var(--dark-bg);
+    }
+    .for-who-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 88px;
+      align-items: start;
+    }
+    .for-who-title {
+      font-family: 'Jost', sans-serif;
+      font-size: clamp(24px, 3vw, 38px);
+      font-weight: 200;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      line-height: 1.3;
+      color: #fff;
+    }
+    .for-who-list { list-style: none; }
+    .for-who-list li {
+      padding: 24px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+      font-size: 16px;
+      font-weight: 300;
+      color: rgba(255,255,255,0.6);
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+      line-height: 1.75;
+      letter-spacing: 0.02em;
+    }
+    .for-who-list li:first-child { border-top: 1px solid rgba(255,255,255,0.07); }
+    .for-who-list li::before {
+      content: '—';
+      color: rgba(255,255,255,0.25);
+      font-size: 12px;
+      flex-shrink: 0;
+      margin-top: 3px;
+    }
+
+    /* ── ABOUT ── */
+    #about {
+      padding: 88px 72px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 88px;
+      align-items: start;
+    }
+    .about-left { position: sticky; top: 120px; }
+    .about-eyebrow {
+      font-size: 10px;
+      font-weight: 400;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--light);
+      margin-bottom: 28px;
+    }
+    .about-title {
+      font-family: 'Jost', sans-serif;
+      font-size: clamp(24px, 2.8vw, 38px);
+      font-weight: 200;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      line-height: 1.25;
+      color: var(--ink);
+      margin-bottom: 40px;
+    }
+    .about-portrait {
+      width: 100%;
+      aspect-ratio: 3/4;
+      background: var(--card-bg);
+      border: 1px solid var(--rule);
+      position: relative;
+      overflow: hidden;
+    }
+    .about-portrait-inner {
+      position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .portrait-initials {
+      font-family: 'Jost', sans-serif;
+      font-size: 140px;
+      font-weight: 200;
+      color: var(--rule);
+      letter-spacing: 0.1em;
+    }
+    .about-right p {
+      font-size: 15px;
+      color: var(--mid);
+      line-height: 1.9;
+      margin-bottom: 24px;
+      font-weight: 300;
+    }
+    .about-right p strong { color: var(--ink); font-weight: 400; }
+    .about-right p:first-child {
+      font-size: clamp(16px, 1.6vw, 19px);
+      color: var(--ink);
+      font-weight: 300;
+      line-height: 1.7;
+    }
+    .about-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 36px;
+    }
+    .about-tag {
+      padding: 6px 16px;
+      border: 1px solid var(--rule);
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--light);
+      font-weight: 400;
+    }
+
+    /* ── QUALIFICATIONS ── */
+    .qualifications {
+      margin-top: 40px;
+      padding-top: 36px;
+      border-top: 1px solid var(--rule);
+    }
+    .qualifications-label {
+      font-size: 10px;
+      font-weight: 400;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--light);
+      margin-bottom: 20px;
+    }
+    .qualifications-list {
+      list-style: none;
+    }
+    .qualifications-list li {
+      font-size: 13px;
+      font-weight: 300;
+      color: var(--mid);
+      padding: 10px 0;
+      border-bottom: 1px solid var(--rule);
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      line-height: 1.5;
+      letter-spacing: 0.01em;
+    }
+    .qualifications-list li:first-child { border-top: 1px solid var(--rule); }
+    .qualifications-list li::before {
+      content: '—';
+      color: var(--light);
+      font-size: 11px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* ── TESTIMONIALS ── */
+    #testimonials {
+      padding: 88px 72px;
+      background: var(--card-bg);
+      overflow: hidden;
+    }
+    .testimonials-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 56px;
+    }
+    .carousel-wrapper {
+      position: relative;
+    }
+    .carousel-track {
+      display: flex;
+      transition: transform 0.5s ease;
+    }
+    .testimonial-slide {
+      min-width: 100%;
+      padding: 0 2px;
+    }
+    .testimonial-card {
+      background: var(--bg);
+      border: 1px solid var(--rule);
+      padding: 56px 60px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+      min-height: 280px;
+    }
+    .testimonial-quote {
+      font-family: 'Jost', sans-serif;
+      font-size: clamp(16px, 1.8vw, 21px);
+      font-weight: 300;
+      line-height: 1.7;
+      color: var(--ink);
+      position: relative;
+      padding-top: 32px;
+    }
+    .testimonial-quote::before {
+      content: '\201C';
+      position: absolute;
+      top: -10px; left: 0;
+      font-size: 64px;
+      color: var(--rule);
+      font-family: Georgia, serif;
+      line-height: 1;
+    }
+    .testimonial-meta {
+      border-left: 1px solid var(--rule);
+      padding-left: 48px;
+    }
+    .testimonial-name {
+      font-family: 'Jost', sans-serif;
+      font-size: 13px;
+      font-weight: 400;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+    .testimonial-role {
+      font-size: 12px;
+      color: var(--light);
+      letter-spacing: 0.1em;
+    }
+    .carousel-controls {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      margin-top: 36px;
+    }
+    .carousel-btn {
+      width: 44px; height: 44px;
+      border: 1px solid var(--rule);
+      background: transparent;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: border-color 0.2s, background 0.2s;
+      font-size: 16px;
+      color: var(--ink);
+    }
+    .carousel-btn:hover {
+      border-color: var(--ink);
+      background: var(--ink);
+      color: #fff;
+    }
+    .carousel-dots {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .carousel-dot {
+      width: 24px; height: 1px;
+      background: var(--rule);
+      transition: background 0.3s, width 0.3s;
+      cursor: pointer;
+      border: none;
+    }
+    .carousel-dot.active {
+      background: var(--ink);
+      width: 40px;
+    }
+
+    /* ── CTA ── */
+    #contact {
+      padding: 140px 72px;
+      text-align: center;
+      border-top: 1px solid var(--rule);
+    }
+    .cta-eyebrow {
+      font-size: 10px;
+      font-weight: 400;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--light);
+      margin-bottom: 48px;
+    }
+    .cta-title {
+      font-family: 'Jost', sans-serif;
+      font-size: clamp(32px, 5vw, 68px);
+      font-weight: 200;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      line-height: 1.15;
+      color: var(--ink);
+      margin: 0 auto 28px;
+      max-width: 800px;
+    }
+    .cta-sub {
+      font-size: 14px;
+      font-weight: 300;
+      color: var(--mid);
+      margin: 0 auto 56px;
+      max-width: 420px;
+      line-height: 1.85;
+    }
+    .btn-cta {
+      display: inline-block;
+      padding: 15px 48px;
+      border: 1px solid var(--ink);
+      color: #fff;
+      background: var(--ink);
+      font-family: 'Jost', sans-serif;
+      font-size: 10px;
+      font-weight: 400;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: background 0.3s, color 0.3s;
+    }
+    .btn-cta:hover {
+      background: #fff;
+      color: var(--ink);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 36px 72px;
+      border-top: 1px solid var(--rule);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .footer-logo {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--ink);
+    }
+    .footer-copy {
+      font-size: 11px;
+      font-weight: 300;
+      color: var(--light);
+      letter-spacing: 0.08em;
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.9s ease, transform 0.9s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      nav { padding: 22px 24px; }
+      nav.scrolled { padding: 14px 24px; }
+      .nav-links { display: none; }
+      .hero { padding: 130px 24px 90px; }
+      .section-rule { margin: 0 24px; }
+      .intro-strip { grid-template-columns: 1fr; gap: 20px; padding: 56px 24px; }
+      #services { padding: 56px 24px; }
+      .services-grid { grid-template-columns: 1fr; }
+      #about { grid-template-columns: 1fr; padding: 56px 24px; gap: 40px; }
+      .about-left { position: static; }
+      .about-portrait { aspect-ratio: 4/3; }
+      .for-who-inner { grid-template-columns: 1fr; gap: 40px; }
+      #for-who { padding: 56px 24px; }
+      #testimonials { padding: 56px 24px; }
+      .testimonial-card { grid-template-columns: 1fr; gap: 36px; padding: 36px 28px; }
+      .testimonial-meta { border-left: none; padding-left: 0; border-top: 1px solid var(--rule); padding-top: 28px; }
+      #contact { padding: 90px 24px; }
+      footer { padding: 28px 24px; flex-direction: column; gap: 12px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav id="nav">
+    <a href="#" class="nav-logo">narrative</a>
+    <ul class="nav-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#testimonials">Testimonials</a></li>
+      <li><a href="#contact">Work with me</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <p class="hero-eyebrow">Leadership Coaching · Startups</p>
+    <h1 class="hero-headline">The startup world<br>is hard enough.</h1>
+    <p class="hero-tagline">Building great leaders</p>
+    <p class="hero-tagline-strong">shouldn't be.</p>
+    <a href="https://calendly.com/narrative_coaching/discovery_call" target="_blank" class="btn-primary">Book a discovery call</a>
+  </section>
+
+  <div class="section-rule"></div>
+
+  <!-- INTRO STRIP -->
+  <div class="intro-strip reveal">
+    <div class="intro-label">The work</div>
+    <p class="intro-text">
+      You're navigating ambiguity, leading people, making high-stakes decisions — often without a playbook.
+      Narrative helps founders and leaders in early-stage companies build the self-awareness, resilience,
+      and clarity to perform at their best — not just for the business, but for themselves.
+    </p>
+  </div>
+
+  <div class="section-rule"></div>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="section-header reveal">
+      <h2 class="section-title">How we work together</h2>
+      <span class="section-num">02 / Services</span>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <div class="service-num">01</div>
+        <h3 class="service-name">1:1 Coaching</h3>
+        <p class="service-desc">
+          Dedicated space for founders and senior leaders who want to grow — as leaders, as decision-makers,
+          and as people. We work on what's actually getting in the way, not just the surface challenges.
+        </p>
+        <div class="service-detail">
+          <strong>Best for:</strong> Founders, first-time managers, senior operators who want to lead better under pressure
+        </div>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-num">02</div>
+        <h3 class="service-name">Group Coaching</h3>
+        <p class="service-desc">
+          A cohort-based experience for startup leadership teams or small groups of founders navigating similar
+          challenges. Peer insight combined with structured coaching creates change that sticks.
+        </p>
+        <div class="service-detail">
+          <strong>Best for:</strong> Early-stage leadership teams, founder peer groups, operators at similar stages
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-rule"></div>
+
+  <!-- FOR WHO -->
+  <section id="for-who">
+    <div class="for-who-inner">
+      <div class="reveal">
+        <h2 class="for-who-title">This is<br>for you<br>if —</h2>
+      </div>
+      <ul class="for-who-list reveal">
+        <li>You're building a company and realising the hardest part has nothing to do with the product</li>
+        <li>You've recently stepped into a leadership role and the old ways of working aren't cutting it</li>
+        <li>You're performing — but it's costing you more than it should</li>
+        <li>You want your leadership team to grow alongside the business</li>
+        <li>You're navigating uncertainty and need a thinking partner, not just a mentor</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="about-left reveal">
+      <p class="about-eyebrow">01 / About</p>
+      <h2 class="about-title">A coach who's been<br>in the room.</h2>
+      <div class="about-portrait">
+        <div class="about-portrait-inner">
+          <span class="portrait-initials">Z</span>
+        </div>
+      </div>
+    </div>
+    <div class="about-right reveal">
+      <p>
+        I believe that the best leaders aren't born — they're built, deliberately, through honest self-reflection
+        and the courage to keep growing.
+      </p>
+      <p>
+        My background is in <strong>HR, talent management, and people strategy</strong> — across retail, manufacturing,
+        recruitment, and the NGO sector. I've coached hundreds of people through career transitions, supported
+        managers through difficult challenges, and helped organisations build cultures where people genuinely thrive.
+      </p>
+      <p>
+        I've also had my own reckoning — stepping away, re-evaluating everything, and rebuilding a career from
+        the ground up. That experience taught me more about <strong>resilience, identity, and high-agency thinking</strong>
+        than any framework could.
+      </p>
+      <p>
+        What draws me to startup environments is the pace at which one person's growth can change the trajectory
+        of an entire organisation. In a startup, there's no red tape between insight and impact.
+        <strong>That's where coaching gets interesting.</strong>
+      </p>
+      <div class="about-tags">
+        <span class="about-tag">Resilience</span>
+        <span class="about-tag">Leadership</span>
+        <span class="about-tag">Talent Strategy</span>
+        <span class="about-tag">Career Transitions</span>
+        <span class="about-tag">Startup Environments</span>
+        <span class="about-tag">People & Culture</span>
+      </div>
+
+      <div class="qualifications">
+        <p class="qualifications-label">Qualifications</p>
+        <ul class="qualifications-list">
+          <li>Executive and Management Coaching (UCT)</li>
+          <li>BA HR Management (Stellenbosch University)</li>
+          <li>Training and Development Management (UCT)</li>
+          <li>PGDip. Marketing (Stellenbosch University)</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-rule"></div>
+
+  <!-- TESTIMONIALS -->
+  <section id="testimonials">
+    <div class="testimonials-header reveal">
+      <h2 class="section-title">What clients say</h2>
+      <span class="section-num">04 / Testimonials</span>
+    </div>
+    <div class="carousel-wrapper reveal">
+      <div class="carousel-track" id="carouselTrack">
+
+        <div class="testimonial-slide">
+          <div class="testimonial-card">
+            <p class="testimonial-quote">Zani has been an invaluable part of my journey, offering insightful guidance that has revolutionized my approach to challenges. Through our coaching sessions, she empowered me to adopt a more effective and productive mindset, transforming the way I tackle tasks and make decisions. Her expertise has had a profound impact, shaping my actions and fostering growth.</p>
+            <div class="testimonial-meta">
+              <p class="testimonial-name">Phindile</p>
+              <p class="testimonial-role">Coaching Client</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-slide">
+          <div class="testimonial-card">
+            <p class="testimonial-quote">What an incredible experience! Zani has been a great coach and I have seen some excellent results from our sessions. I know this is just the beginning of this layer of development, but she has empowered me with the tools and strategies to think differently. Thank you!</p>
+            <div class="testimonial-meta">
+              <p class="testimonial-name">Dominique</p>
+              <p class="testimonial-role">Coaching Client</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-slide">
+          <div class="testimonial-card">
+            <p class="testimonial-quote">I was very happy with Zani. She has provided me with the tools to navigate through my leadership journey. She assisted me with goal setting, boundary setting and definition of success for myself. She helped me a lot with how to develop myself, assert myself, and communicate effectively with my colleagues, which are all key aspects of being a leader.</p>
+            <div class="testimonial-meta">
+              <p class="testimonial-name">Mandisa</p>
+              <p class="testimonial-role">Coaching Client</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-slide">
+          <div class="testimonial-card">
+            <p class="testimonial-quote">Zani van Staden is an outstanding life coach! Her thoughtful approach and genuine care make it so easy to open up during sessions. It's clear that coaching is her true calling — she was born for this work. The sessions have been incredibly helpful not only for me but for my family as well. I can't thank Zani enough for the positive impact she's had on our lives.</p>
+            <div class="testimonial-meta">
+              <p class="testimonial-name">Liesel</p>
+              <p class="testimonial-role">Coaching Client</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-slide">
+          <div class="testimonial-card">
+            <p class="testimonial-quote">The coaching was just incredible and it impacted every sphere of my life. I learned life lessons and tools to address challenges I experienced for many years, within a few minutes. I will always be grateful for the coaching I received and will highly recommend it to any person navigating through this wonder called life.</p>
+            <div class="testimonial-meta">
+              <p class="testimonial-name">Deidré</p>
+              <p class="testimonial-role">Coaching Client</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="carousel-controls">
+        <button class="carousel-btn" id="prevBtn" aria-label="Previous">←</button>
+        <button class="carousel-btn" id="nextBtn" aria-label="Next">→</button>
+        <div class="carousel-dots" id="carouselDots"></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-rule"></div>
+
+  <!-- CTA -->
+  <section id="contact">
+    <p class="cta-eyebrow reveal">Let's talk</p>
+    <h2 class="cta-title reveal">Ready to invest in<br>the most important build?</h2>
+    <p class="cta-sub reveal">
+      Start with a free 30-minute discovery call. No pressure, no pitch —
+      just a conversation about where you are and where you want to go.
+    </p>
+    <div class="reveal">
+      <a href="https://calendly.com/narrative_coaching/discovery_call" target="_blank" class="btn-cta">Book a discovery call</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">narrative</div>
+    <p class="footer-copy">© 2026 Narrative Coaching · Johannesburg, South Africa</p>
+  </footer>
+
+  <script>
+    // Nav scroll
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 40);
+    });
+
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 80);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    reveals.forEach(el => observer.observe(el));
+
+    // Carousel
+    const track = document.getElementById('carouselTrack');
+    const slides = track.querySelectorAll('.testimonial-slide');
+    const dotsContainer = document.getElementById('carouselDots');
+    let current = 0;
+
+    // Build dots
+    slides.forEach((_, i) => {
+      const dot = document.createElement('button');
+      dot.classList.add('carousel-dot');
+      if (i === 0) dot.classList.add('active');
+      dot.setAttribute('aria-label', `Go to slide ${i + 1}`);
+      dot.addEventListener('click', () => goTo(i));
+      dotsContainer.appendChild(dot);
+    });
+
+    function goTo(index) {
+      current = (index + slides.length) % slides.length;
+      track.style.transform = `translateX(-${current * 100}%)`;
+      dotsContainer.querySelectorAll('.carousel-dot').forEach((d, i) => {
+        d.classList.toggle('active', i === current);
+      });
+    }
+
+    document.getElementById('prevBtn').addEventListener('click', () => goTo(current - 1));
+    document.getElementById('nextBtn').addEventListener('click', () => goTo(current + 1));
+
+    // Auto-advance
+    setInterval(() => goTo(current + 1), 6000);
+  </script>
+</body>
+</html>
